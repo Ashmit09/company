@@ -28,7 +28,7 @@ exports.createBrand = async (req, res) => {
 // ------------------ Get All Brands ------------------
 exports.getAllBrands = async (req, res) => {
   try {
-    const brands = await Brands.findAll({ include: [{ model: Users, as: "creator", attributes: ["name", "email"] }] });
+    const brands = await Brands.findAll();
     res.status(200).json(brands);
   } catch (err) {
     res.status(500).json({ error: err.message });
