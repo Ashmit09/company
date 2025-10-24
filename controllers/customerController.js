@@ -43,9 +43,7 @@ exports.createCustomer = async (req, res) => {
 
 exports.getAllCustomers = async (req, res) => {
   try {
-    const customers = await Customers.findAll({
-      include: [{ model: Location, as: "location" }],
-    });
+    const customers = await Customers.findAll();
     res.status(200).json(customers);
   } catch (err) {
     res.status(500).json({ error: err.message });

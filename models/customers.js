@@ -31,7 +31,7 @@ const Customers = sequelize.define(
     },
     address: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      allowNull: true,
       references: {
         model: Location,
         key: 'id',

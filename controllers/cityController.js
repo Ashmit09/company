@@ -3,7 +3,7 @@ const { City } = require("../models");
 // ➕ Create a new city
 exports.createCity = async (req, res) => {
   try {
-    const { cityName } = req.body;
+    const {cityName} = req.body;
     const userId = req.user.id;
 
     if (!cityName) {

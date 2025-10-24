@@ -3,21 +3,22 @@ const City = require("../models/city");
 
 exports.createLocation = async (req, res) => {
   try {
-    const { address, cityId } = req.body;
+    const { address, city } = req.body; // change cityId -> city
     const userId = req.user.id; // from authMiddleware
 
-    if (!address || !cityId) {
-      return res.status(400).json({ message: "Address and cityId are required" });
+    if (!address || !city) {
+      return res.status(400).json({ message: "Address and city are required" });
     }
 
-    const city = await City.findByPk(cityId);
-    if (!city) {
+    // city = cityId actually
+    const cityRecord = await City.findByPk(city);
+    if (!cityRecord) {
       return res.status(404).json({ message: "City not found" });
     }
 
     const newLocation = await Location.create({
       address,
-      cityId,
+      city, // same field name as in model
       createdBy: userId,
       createdAt: new Date(),
     });
@@ -32,7 +33,7 @@ exports.createLocation = async (req, res) => {
 exports.getAllLocations = async (req, res) => {
   try {
     const locations = await Location.findAll({
-      include: [{ model: City, as: "city" }],
+      include: [{ model: City, attributes: ["id", "city"] }],
     });
     res.status(200).json(locations);
   } catch (err) {
@@ -43,7 +44,7 @@ exports.getAllLocations = async (req, res) => {
 exports.getLocationById = async (req, res) => {
   try {
     const location = await Location.findByPk(req.params.id, {
-      include: [{ model: City, as: "city" }],
+      include: [{ model: City, attributes: ["id", "city"] }],
     });
     if (!location) return res.status(404).json({ message: "Location not found" });
     res.status(200).json(location);
