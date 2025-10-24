@@ -1,69 +1,71 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/db');
-const Location = require("./location")
-const Users = require('./users')
+const Location = require('./location');
+const Users = require('./user');
 
-const Customers = sequelize.define('Customers' , {
+const Customers = sequelize.define(
+  'Customers',
+  {
     id: {
-        type: DataType.INTEGER,
-        primaryKey: true,
-        autoIncrement: true
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
     },
-    Fname : {
-        type: DataType.STRING,
-        allowNull: false
+    Fname: {
+      type: DataTypes.STRING,
+      allowNull: false,
     },
-    Lname : {
-        type: DataType.STRING,
-        allowNull: true,
+    Lname: {
+      type: DataTypes.STRING,
+      allowNull: true,
     },
-    Email : {
-        type: DataType.STRING,
-        allowNull: true,
-        unique : true
+    Email: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      unique: true,
     },
-    Phone : {
-        type: DataType.STRING,
-        allowNull: false,
-        unique : true
+    Phone: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
     },
-    address : {
-        type: DataType.INTEGER,
-        allowNull: false,
-        references: {
-            model: Location,
-            key: 'id'
-        }
+    address: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: Location,
+        key: 'id',
+      },
     },
-    createdAt : {
-        type: DataType.DATE,
-        timestamps : true,
-        allowNull: false
+    createdAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      defaultValue: DataTypes.NOW,
     },
-    createdBy : {
-        type: DataType.INTEGER,
-        allowNull: false,
-        references : {
-            model : Users,
-            key : 'id'
-        }
+    createdBy: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: Users,
+        key: 'id',
+      },
     },
-    modifiedAt : {
-        type: DataType.DATE,
-        timestamps : true,
-        allowNull: true
+    modifiedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
     },
-    modifiedBy : {
-        type: DataType.INTEGER,
-        allowNull: true,
-        references : {
-            model : Users,
-            key : 'id'
-        }
+    modifiedBy: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+      references: {
+        model: Users,
+        key: 'id',
+      },
     },
-},
-{
-    timestamps: false
-});
+  },
+  {
+    timestamps: false,
+  }
+);
 
-module.exports = customers;
+module.exports = Customers;

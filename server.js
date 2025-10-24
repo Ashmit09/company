@@ -1,28 +1,38 @@
-const express = require("express") ; 
+const express = require("express");
+const dotenv = require("dotenv");
 const { sequelize } = require("./models");
 
-const dotenv = require("dotenv") ;
+// Load environment variables
+dotenv.config();
 
+const app = express();
 
-dotenv.config() ; 
-const app = express() ; 
+// Middleware
+app.use(express.json());
 
-app.use(express.json()) ; // middleware like req comes with json body 
-
-const authRoutes = require("./routes/auth") ;
-app.use("/api/auth",authRoutes) ;
-
+// Import routes
+const authRoutes = require("./routes/auth");
 const brandRoutes = require("./routes/brandRoutes");
-app.use("/api/brands", brandRoutes);
+const cityRoutes = require("./routes/cityRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const locationRoutes = require("./routes/locationRoutes");
 
-// Connect to MySQL
+// Register routes
+app.use("/api/auth", authRoutes);
+app.use("/api/brands", brandRoutes);
+app.use("/api/cities", cityRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/locations", locationRoutes);
+
+// ✅ Connect to MySQL
 sequelize.authenticate()
   .then(() => {
     console.log("✅ MySQL Connected...");
-    return sequelize.sync(); // creates tables if not exist
+    return sequelize.sync({ alter: true }); // auto updates schema
   })
   .then(() => console.log("✅ Tables synced"))
-  .catch(err => console.log("❌ DB Error:", err));
+  .catch(err => console.error("❌ DB Error:", err));
 
-const PORT = process.env.PORT || 5000 ;
-app.listen(PORT , () => console.log(`Server running on port ${PORT}`)) ;
+// Start server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));

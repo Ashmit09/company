@@ -1,58 +1,53 @@
 const { DataTypes } = require("sequelize");
-const sequelize = require('../config/db')
-const City = require("./city")
-const Users = require('./users')
+const sequelize = require('../config/db');
+const City = require("./city");
+const Users = require('./user');
 
-
-const Location = sequelize.define('Location' , {
-    id: {
-        type: DataType.INTEGER,
-        primaryKey: true,
-        autoIncrement: true
+const Location = sequelize.define('Location', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true,
+  },
+  address: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  cityId: {  // ⚠️ make sure field name matches associations in index.js
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: {
+      model: 'Cities', // ✅ must be the actual table name or model name string
+      key: 'id',
     },
-    address: {
-        type: DataType.STRING,
-        allowNull: false
+  },
+  createdAt: {
+    type: DataTypes.DATE,
+    allowNull: false,
+    defaultValue: DataTypes.NOW,
+  },
+  createdBy: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: {
+      model: 'Users',
+      key: 'id',
     },
-    city: {
-        type: DataType.INTEGER,
-        allowNull: false,
-        references: {
-            model: City,
-            key: 'id'
-        }
+  },
+  modifiedAt: {
+    type: DataTypes.DATE,
+    allowNull: true,
+  },
+  modifiedBy: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+    references: {
+      model: 'Users',
+      key: 'id',
     },
-    createdAt : {
-        type: DataType.DATE,
-        timestamps : true,
-        allowNull: false
-    },
-    createdBy : {
-        type: DataType.INTEGER,
-        allowNull: false,
-        references : {
-            model : Users,
-            key : 'id'
-        }
-    },
-    modifiedAt : {
-        type: DataType.DATE,
-        timestamps : true,
-        allowNull: true
-    },
-    modifiedBy : {
-        type: DataType.INTEGER,
-        allowNull: true,
-        references : {
-            model : Users,
-            key : 'id'
-        }
-    },
-
-},
-{
-    timestamps: false,
-
+  },
+}, {
+  timestamps: false,
 });
 
-module.exports = location
+module.exports = Location;
