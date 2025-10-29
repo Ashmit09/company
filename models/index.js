@@ -16,7 +16,7 @@ Users.hasMany(Customers, { foreignKey: "createdBy", as: "createdCustomers" });
 Customers.belongsTo(Users, { foreignKey: "createdBy", as: "creator" });
 
 Location.hasMany(Customers, { foreignKey: "address", as: "customers" });
-Customers.belongsTo(Location, { foreignKey: "address", as: "location" });
+Customers.belongsTo(Location, { foreignKey: "addressId", as: "location" });
 
 Users.hasMany(Brands, { foreignKey: "createdBy", as: "createdBrands" });
 Brands.belongsTo(Users, { foreignKey: "createdBy", as: "creator" });

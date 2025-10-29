@@ -29,13 +29,13 @@ const Customers = sequelize.define(
       allowNull: false,
       unique: true,
     },
-    address: {
+   addressId: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: false,
       references: {
         model: Location,
-        key: 'id',
-      },
+        key:'id',
+      },
     },
     createdAt: {
       type: DataTypes.DATE,
